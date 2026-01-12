@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diabetes Risk Predictor</title>
+    <link rel="stylesheet" href="/static/index.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Header -->
+    <div class="gradient-header text-white py-8 shadow-lg">
+      <div class="max-w-4xl mx-auto px-4">
+        <h1 class="text-4xl font-bold mb-2">Diabetes Risk Predictor</h1>
+        <p class="text-lg opacity-90">
+          Get your personalized diabetes risk assessment in minutes
+        </p>
+      </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="max-w-4xl mx-auto px-4 py-8">
+      <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+        <form id="predictionForm">
+          <!-- Basic Information Section -->
+          <div class="mb-8">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">
+              Basic Information
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >Age (years)</label
+                >
+                <input
+                  type="number"
+                  name="age"
+                  id="age"
+                  min="18"
+                  max="120"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <div class="input-hint">Enter your age between 18 and 120</div>
+              </div>
+
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >Gender</label
+                >
+                <select
+                  name="gender"
+                  id="gender"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+                <div class="input-hint">Select your gender</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Physical Measurements Section -->
+          <div class="mb-8">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">
+              Physical Measurements
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >Height (cm)</label
+                >
+                <input
+                  type="number"
+                  name="height"
+                  id="height"
+                  min="100"
+                  max="250"
+                  step="0.1"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <div class="input-hint">
+                  Enter your height in centimeters (e.g., 170)
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >Weight (kg)</label
+                >
+                <input
+                  type="number"
+                  name="weight"
+                  id="weight"
+                  min="30"
+                  max="300"
+                  step="0.1"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <div class="input-hint">
+                  Enter your weight in kilograms (e.g., 70)
+                </div>
+              </div>
+            </div>
+
+            <!-- BMI Display -->
+            <div id="bmiDisplay" class="hidden">
+              <div class="bmi-card">
+                <div class="text-sm opacity-90">Your BMI</div>
+                <div class="bmi-value" id="bmiValue">0</div>
+                <div class="bmi-category" id="bmiCategory">Normal</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Health Conditions Section -->
+          <div class="mb-8">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">
+              Health Conditions
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              
+                <div>
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >High Blood Pressure</label
+                >
+                <select
+                  name="high_bp"
+                  id="highBp"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select option</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+                <div class="hint-box">
+                  <strong>BP Ranges:</strong><br />
+                  Normal: &lt;120/80 | Stage 1: 130-139/80-89 | Stage 2: ≥140/90
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >High Cholesterol</label
+                >
+                <select
+                  name="high_chol"
+                  id="highChol"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select option</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+                <div class="hint-box">
+                  <strong>Cholesterol Levels:</strong><br />
+                  Desirable: &lt;200 mg/dL | Borderline: 200-239 | High: ≥240
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >General Health</label
+                >
+                <select
+                  name="gen_health"
+                  id="genHealth"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select option</option>
+                  <option value="Excellent">Excellent</option>
+                  <option value="Very good">Very good</option>
+                  <option value="Good">Good</option>
+                  <option value="Fair">Fair</option>
+                  <option value="Poor">Poor</option>
+                </select>
+                <div class="input-hint">
+                  How would you rate your general health?
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >Cholesterol Check in Last 5 Years</label
+                >
+                <select
+                  name="chol_check"
+                  id="cholCheck"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select option</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+                <div class="input-hint">
+                  Have you had your cholesterol checked recently?
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2">
+                  Difficulty Walking or Climbing Stairs
+                </label>
+                <select
+                  name="diff_walk"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select option</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+
+
+
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >History of Stroke</label
+                >
+                <select
+                  name="stroke"
+                  id="stroke"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select option</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+                <div class="input-hint">
+                  Have you ever been told you had a stroke?
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >Heart Disease or Heart Attack</label
+                >
+                <select
+                  name="heart_disease"
+                  id="heartDisease"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select option</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+                <div class="input-hint">
+                  Have you been told you have heart disease or had a heart
+                  attack?
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lifestyle Section -->
+          <div class="mb-8">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">Lifestyle</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2">
+                  Physical Activity (last 30 days)
+                </label>
+                <select
+                  name="phys_activity"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select option</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >Income Level</label
+                >
+                <select
+                  name="income"
+                  id="income"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select option</option>
+                  <option value="< $10,000">&lt; $10,000</option>
+                  <option value="$10k–$15k">$10k–$15k</option>
+                  <option value="$15k–$20k">$15k–$20k</option>
+                  <option value="$20k–$25k">$20k–$25k</option>
+                  <option value="$25k–$35k">$25k–$35k</option>
+                  <option value="$35k–$50k">$35k–$50k</option>
+                  <option value="$50k–$75k">$50k–$75k</option>
+                  <option value="≥ $75k">≥ $75k</option>
+                </select>
+
+                <div class="input-hint">
+                  Select your annual household income range
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2">
+                  Mental Health (days in last 30)
+                </label>
+                <input
+                  type="number"
+                  name="mental_health"
+                  min="0"
+                  max="30"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <div class="input-hint">
+                  Days mental health was not good (stress, depression, emotions)
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2">
+                  Physical Health (days in last 30)
+                </label>
+                <input
+                  type="number"
+                  name="physical_health"
+                  min="0"
+                  max="30"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <div class="input-hint">
+                  Days physical health was not good (injury, illness)
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >Consume Fruits</label
+                >
+                <select
+                  name="fruits"
+                  id="fruits"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select option</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+                <div class="input-hint">Do you consume fruits daily?</div>
+              </div>
+
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >Consume Vegetables</label
+                >
+                <select
+                  name="veggies"
+                  id="veggies"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select option</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+                <div class="input-hint">Do you consume vegetables daily?</div>
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >Smoker</label
+                >
+                <select
+                  name="smoker"
+                  id="smoker"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select option</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+                <div class="input-hint">
+                  Have you smoked 100+ cigarettes in your lifetime?
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >Education Level</label
+                >
+                <select
+                  name="education"
+                  id="education"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select education</option>
+                  <option value="No school">Never attended school</option>
+                  <option value="Grades 1–8">Grades 1–8</option>
+                  <option value="Grades 9–11">Grades 9–11</option>
+                  <option value="High school graduate">
+                    High school graduate
+                  </option>
+                  <option value="Some college">
+                    Some college / technical school
+                  </option>
+                  <option value="College graduate">College graduate</option>
+                </select>
+                <div class="input-hint">
+                  Highest level of education completed
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >Heavy Alcohol Consumption</label
+                >
+                <select
+                  name="alcohol"
+                  id="alcohol"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select option</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+                <div class="input-hint">
+                  Do you drink heavily? (Women: 8+ drinks/week, Men: 15+
+                  drinks/week)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Healthcare Section -->
+          <div class="mb-8">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">
+              Healthcare Access
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >Healthcare Coverage</label
+                >
+                <select
+                  name="healthcare"
+                  id="healthcare"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select option</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+                <div class="input-hint">Do you have health insurance?</div>
+              </div>
+
+              <div>
+                <label class="block font-semibold text-gray-700 mb-2">
+                  Couldn't See Doctor Due to Cost (Last 12 Months)
+                </label>
+                <select
+                  name="no_doc_cost"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select option</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+
+
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            id="submitBtn"
+            class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-bold py-4 px-6 rounded-lg hover:shadow-lg transform hover:scale-105 transition duration-300"
+          >
+            Get Your Diabetes Risk Assessment
+          </button>
+        </form>
+
+        <!-- Results Section (Hidden by default) -->
+        <div id="resultsContainer" class="hidden mt-8">
+          <h2 class="text-2xl font-bold mb-6 text-gray-800">Your Results</h2>
+          <div id="resultCard" class="result-card">
+            <div class="text-4xl font-semibold mb-4" id="prediction">not detected</div>
+            <div class="text-3xl font-bold mb-4" id="riskScore">0%</div>
+            <div class="text-2xl font-semibold mb-6" id="riskLevel">
+              Processing...
+            </div>
+            <div class="bg-white bg-opacity-50 p-4 rounded-lg inline-block">
+              <p class="text-sm text-gray-700">
+                <strong>BMI:</strong> <span id="resultBmi">0</span> (<span
+                  id="resultBmiCategory"
+                  >Normal</span
+                >)<br />
+              </p>
+            </div>
+            <div class="mt-6 text-sm text-gray-600 max-w-2xl mx-auto">
+              <p class="mb-3">
+                This assessment is based on health data you provided. For a
+                complete medical evaluation, please consult with a healthcare
+                professional.
+              </p>
+              <button
+                type="button"
+                onclick="document.getElementById('predictionForm').scrollIntoView({ behavior: 'smooth' })"
+                class="text-blue-600 hover:underline font-semibold"
+              >
+                ← Take Assessment Again
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/index.js"></script>
+  </body>
+</html>
